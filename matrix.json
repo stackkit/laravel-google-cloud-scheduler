@@ -41,6 +41,12 @@
       "php": "8.5",
       "testbench": "11.*",
       "collision": "8.*"
+    },
+    {
+      "laravel": "13.*",
+      "php": "8.6",
+      "testbench": "11.*",
+      "collision": "8.*"
     }
   ]
 }
