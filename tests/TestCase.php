@@ -19,6 +19,8 @@ class TestCase extends \Orchestra\Testbench\TestCase
     {
         parent::setUp();
 
+        config(['cloud-scheduler.service_account' => 'scheduler@project.iam.gserviceaccount.com']);
+
         $this->resetLog();
 
         cache()->clear();

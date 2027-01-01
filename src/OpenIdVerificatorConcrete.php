@@ -20,6 +20,8 @@ class OpenIdVerificatorConcrete extends Facade
             throw new CloudSchedulerException('Missing [Authorization] header');
         }
 
+        $this->ensureServiceAccountIsConfigured();
+
         $payload = $this->accessToken->verify(
             $token,
             [
@@ -30,6 +32,13 @@ class OpenIdVerificatorConcrete extends Facade
 
         if (($payload['email'] ?? '') !== config('cloud-scheduler.service_account')) {
             throw new CloudSchedulerException('Invalid service account email');
+        }
+    }
+
+    private function ensureServiceAccountIsConfigured(): void
+    {
+        if (blank(config('cloud-scheduler.service_account'))) {
+            throw new CloudSchedulerException('Missing [cloud-scheduler.service_account] config');
         }
     }
 }
